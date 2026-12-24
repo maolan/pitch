@@ -31,8 +31,8 @@ HuggingFace into the cache directory you pass:
 
 | Model | HF repo | File | Weights license |
 |---|---|---|---|
-| FCPE | `maolandaw/FCPE-burn` | `fcpe.bpk` (~43 MB) | MIT (upstream [CNChTu/FCPE](https://github.com/CNChTu/FCPE)) |
-| PC-NSF-HiFiGAN | `maolandaw/PC-NSF-HiFiGAN-burn` | `pc_nsf_hifigan.bpk` (~57 MB) | AGPLv3 (upstream [openvpi/vocoders](https://github.com/openvpi/vocoders)) |
+| FCPE | `maolandaw/FCPE` | `fcpe.bpk` (~43 MB) | MIT (upstream [CNChTu/FCPE](https://github.com/CNChTu/FCPE)) |
+| PC-NSF-HiFiGAN | `maolandaw/PC-NSF-HiFiGAN` | `pc_nsf_hifigan.bpk` (~57 MB) | AGPLv3 (upstream [openvpi/vocoders](https://github.com/openvpi/vocoders)) |
 
 The conversion tooling that produces these `.bpk` archives lives in the
 respective HF repos, so each artifact carries its corresponding source.
