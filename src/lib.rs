@@ -65,11 +65,11 @@ fn wgpu_device_or_err() -> Result<burn::tensor::Device> {
 
 /// Default HF repo hosting the converted Burn Pack of FCPE weights.
 pub const HF_REPO_OWNER: &str = "maolandaw";
-pub const HF_REPO_NAME: &str = "FCPE-burn";
+pub const HF_REPO_NAME: &str = "FCPE";
 pub const HF_REPO_FILE: &str = "fcpe.bpk";
 
 /// HF repo and file for the PC-NSF-HiFiGAN Burn Pack.
-pub const VOCODER_HF_REPO_NAME: &str = "PC-NSF-HiFiGAN-burn";
+pub const VOCODER_HF_REPO_NAME: &str = "PC-NSF-HiFiGAN";
 pub const VOCODER_HF_REPO_FILE: &str = "pc_nsf_hifigan.bpk";
 /// Environment variable overriding the vocoder Burn Pack location
 /// (used until the HF repo is published, and by tests).
@@ -177,7 +177,7 @@ pub fn load_fcpe_weights(path: &Path) -> Result<FcpeWeights> {
 }
 
 /// Ensure the FCPE Burn Pack is available in `cache_dir`, downloading it
-/// from the Hugging Face repo `maolandaw/FCPE-burn` if missing.
+/// from the Hugging Face repo `maolandaw/FCPE` if missing.
 pub fn ensure_fcpe_model(cache_dir: &Path) -> Result<PathBuf> {
     let cached = cache_dir.join(HF_REPO_FILE);
     if cached.exists() {
@@ -222,7 +222,7 @@ pub fn load_pc_nsf_hifigan_weights(path: &Path) -> Result<PcNsfHifiGanWeights> {
 ///
 /// 1. Path from the `PC_NSF_HIFIGAN_BPK` environment variable (if it exists).
 /// 2. `cache_dir / "pc_nsf_hifigan.bpk"` (if it exists).
-/// 3. Downloaded from the Hugging Face repo `maolandaw/PC-NSF-HiFiGAN-burn`.
+/// 3. Downloaded from the Hugging Face repo `maolandaw/PC-NSF-HiFiGAN`.
 ///
 /// Note: the HF repo is not published yet; steps 1-2 are the supported
 /// sources until it is.
@@ -270,7 +270,7 @@ mod tests {
         if let Ok(p) = std::env::var("FCPE_BPK") {
             return PathBuf::from(p);
         }
-        PathBuf::from("/home/meka/repos/FCPE-burn/fcpe.bpk")
+        PathBuf::from("/home/meka/repos/FCPE/fcpe.bpk")
     }
 
     /// Synthesize a ~3-second 16 kHz mono sine that glides 220 -> 440 -> 330 Hz
@@ -421,14 +421,14 @@ mod vocoder_tests {
         if let Ok(p) = std::env::var(VOCODER_BPK_ENV) {
             return PathBuf::from(p);
         }
-        PathBuf::from("/home/meka/repos/pc-nsf-hifigan-burn/pc_nsf_hifigan.bpk")
+        PathBuf::from("/home/meka/repos/pc-nsf-hifigan/pc_nsf_hifigan.bpk")
     }
 
     fn fcpe_bpk_path() -> PathBuf {
         if let Ok(p) = std::env::var("FCPE_BPK") {
             return PathBuf::from(p);
         }
-        PathBuf::from("/home/meka/repos/FCPE-burn/fcpe.bpk")
+        PathBuf::from("/home/meka/repos/FCPE/fcpe.bpk")
     }
 
     /// Sum-of-harmonics 220 Hz source at 44.1 kHz.

@@ -25,7 +25,7 @@ fn main() -> Result<()> {
 fn default_bpk() -> PathBuf {
     std::env::var("FCPE_BPK")
         .map(PathBuf::from)
-        .unwrap_or_else(|_| PathBuf::from("/home/meka/repos/FCPE-burn/fcpe.bpk"))
+        .unwrap_or_else(|_| PathBuf::from("/home/meka/repos/FCPE/fcpe.bpk"))
 }
 
 fn parse_flag<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
@@ -442,9 +442,7 @@ fn run_harmonic_glide() -> Result<()> {
 fn default_vocoder_bpk() -> PathBuf {
     std::env::var(maolan_pitch::VOCODER_BPK_ENV)
         .map(PathBuf::from)
-        .unwrap_or_else(|_| {
-            PathBuf::from("/home/meka/repos/pc-nsf-hifigan-burn/pc_nsf_hifigan.bpk")
-        })
+        .unwrap_or_else(|_| PathBuf::from("/home/meka/repos/pc-nsf-hifigan/pc_nsf_hifigan.bpk"))
 }
 
 /// Closed-loop vocoder validation: mel + constant f0 of a 220 Hz harmonic
